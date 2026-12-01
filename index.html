@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="World Weather & Timezone Dashboard — live local time and weather for 24 countries, with flags, capitals, population, currency and language.">
+  <title>World Weather &amp; Timezone Dashboard — 24 Countries</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">🌍 Live · No API key needed</span>
+      <h1>World Weather <span>&amp; Timezone</span> Dashboard</h1>
+      <p>Live local time and weather for 24 countries around the world — with flags, capitals, population, currency and language. Click any country for the full detail. <br><em>Bảng thời tiết &amp; múi giờ thế giới — giờ địa phương và thời tiết trực tiếp cho 24 quốc gia.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="totalCount">24</b><span>countries / quốc gia</span></div>
+        <div class="stat"><b>7</b><span>continents / châu lục</span></div>
+        <div class="stat"><b>⏱️ 1s</b><span>clock refresh / cập nhật mỗi giây</span></div>
+        <div class="stat"><b>☀️ Live</b><span>Open-Meteo weather / thời tiết trực tiếp</span></div>
+      </div>
+    </header>
+
+    <section aria-label="World clock strip">
+      <div class="clock-strip" id="clockStrip" aria-live="off"></div>
+    </section>
+
+    <section class="controls" aria-label="Search and sort">
+      <input type="search" id="search" placeholder="🔍 Search country or capital… / Tìm quốc gia hoặc thủ đô…" aria-label="Search country or capital">
+      <label for="sort">Sort / Sắp xếp:</label>
+      <select id="sort">
+        <option value="default">Default order</option>
+        <option value="name">Name A–Z</option>
+        <option value="time">Local time (earliest first)</option>
+        <option value="temp-desc">Warmest first</option>
+        <option value="temp-asc">Coldest first</option>
+      </select>
+      <button class="chip-btn" id="refreshWeather" type="button">↻ Refresh weather</button>
+    </section>
+
+    <div class="filters" role="group" aria-label="Filter by continent">
+      <button class="chip-btn active" type="button" data-continent="All">All</button>
+      <button class="chip-btn" type="button" data-continent="Asia">Asia</button>
+      <button class="chip-btn" type="button" data-continent="Europe">Europe</button>
+      <button class="chip-btn" type="button" data-continent="North America">North America</button>
+      <button class="chip-btn" type="button" data-continent="South America">South America</button>
+      <button class="chip-btn" type="button" data-continent="Africa">Africa</button>
+      <button class="chip-btn" type="button" data-continent="Oceania">Oceania</button>
+      <span class="count" id="resultCount"></span>
+    </div>
+
+    <section class="detail" id="detail" aria-live="polite"></section>
+
+    <main class="grid" id="grid" aria-live="polite"></main>
+
+    <footer>
+      <p>Flags: <a href="https://flagcdn.com/" target="_blank" rel="noopener">FlagCDN</a> · Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (no API key) · Time: IANA timezones in your browser · Population figures are approximate, for reference only.</p>
+      <p>Built as a static site — open <code>index.html</code> or serve the folder with any static host. No build step, no server, no passwords.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
